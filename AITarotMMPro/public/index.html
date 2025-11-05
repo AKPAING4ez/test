@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>🔮 AI တားရော့ဖတ်သူ (Pro)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <audio id="bgm" loop>
+    <!-- optional background music, user can replace with their own file -->
+    <source src="bgm/ambient-loop.mp3" type="audio/mpeg">
+  </audio>
+
+  <div id="particles"></div>
+
+  <main class="glass">
+    <header>
+      <h1>🔮 AI တားရော့ဖတ်သူ — Pro</h1>
+      <p class="subtitle">ချစ်ခြင်းအထူး + နေ့စဉ် + အနာဂတ် — အပြည့်အစုံ</p>
+    </header>
+
+    <section class="controls">
+      <div class="mode">
+        <label>မျိုး</label>
+        <select id="mode">
+          <option value="love">ချစ်ခြင်း (Love)</option>
+          <option value="general">အထွေထွေ (General)</option>
+          <option value="daily">နေ့စဉ် (Daily)</option>
+        </select>
+      </div>
+
+      <textarea id="question" placeholder="မေးခွန်းကို မြန်မာလို ရိုက်ထည့်ပါ..."></textarea>
+      <div class="btns">
+        <button id="drawBtn">တားရော့ဖွင့်မယ် (၃ ကဒ်)</button>
+        <button id="dailyBtn">နေ့စဉ်ဖတ်မယ်</button>
+        <button id="chatBtn">Chat နဲ့ ဆက်ပြောမယ်</button>
+        <button id="shareBtn">Share</button>
+        <button id="musicToggle">Music On/Off</button>
+      </div>
+    </section>
+
+    <section class="cards" aria-live="polite">
+      <div class="card-slot"><div class="card" id="card1"></div></div>
+      <div class="card-slot"><div class="card" id="card2"></div></div>
+      <div class="card-slot"><div class="card" id="card3"></div></div>
+    </section>
+
+    <section class="result">
+      <h2>ဖတ်ချက်</h2>
+      <div id="resultText" class="typewriter"></div>
+    </section>
+
+    <section class="chat" id="chatBox" hidden>
+      <h3>Chat with Tarot AI</h3>
+      <div id="messages"></div>
+      <div class="chat-input">
+        <input id="chatInput" placeholder="မေးချင်တာ ရိုက်ပါ..." />
+        <button id="sendChat">Send</button>
+      </div>
+    </section>
+
+    <footer>
+      <small>Powered by OpenAI • Deploy on Vercel • UI: Glass + Particles</small>
+    </footer>
+  </main>
+
+  <script src="particles.js"></script>
+  <script src="script-pro.js"></script>
+</body>
+</html>

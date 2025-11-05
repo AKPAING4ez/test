@@ -1,0 +1,23 @@
+const cardsList = [ "The Fool","The Magician","The High Priestess","The Empress","The Emperor","The Hierophant","The Lovers","The Chariot","Strength","The Hermit","Wheel of Fortune","Justice","The Hanged Man","Death","Temperance","The Devil","The Tower","The Star","The Moon","The Sun","Judgement","The World","Ace of Cups","Two of Cups","Three of Cups","Four of Cups","Five of Cups","Six of Cups","Seven of Cups","Eight of Cups","Nine of Cups","Ten of Cups","Page of Cups","Knight of Cups","Queen of Cups","King of Cups","Ace of Swords","Two of Swords","Three of Swords","Four of Swords","Five of Swords","Six of Swords","Seven of Swords","Eight of Swords","Nine of Swords","Ten of Swords","Page of Swords","Knight of Swords","Queen of Swords","King of Swords","Ace of Wands","Two of Wands","Three of Wands","Four of Wands","Five of Wands","Six of Wands","Seven of Wands","Eight of Wands","Nine of Wands","Ten of Wands","Page of Wands","Knight of Wands","Queen of Wands","King of Wands","Ace of Pentacles","Two of Pentacles","Three of Pentacles","Four of Pentacles","Five of Pentacles","Six of Pentacles","Seven of Pentacles","Eight of Pentacles","Nine of Pentacles","Ten of Pentacles","Page of Pentacles","Knight of Pentacles","Queen of Pentacles","King of Pentacles"];
+
+function drawRandomCards(num=3){const shuffled=[...cardsList].sort(()=>0.5-Math.random());return shuffled.slice(0,num).map(c=>Math.random()<0.5?`${c} (Reversed)`:c)}
+
+const el={card1:document.getElementById('card1'),card2:document.getElementById('card2'),card3:document.getElementById('card3'),resultText:document.getElementById('resultText'),drawBtn:document.getElementById('drawBtn'),dailyBtn:document.getElementById('dailyBtn'),chatBtn:document.getElementById('chatBtn'),chatBox:document.getElementById('chatBox'),messages:document.getElementById('messages'),sendChat:document.getElementById('sendChat'),chatInput:document.getElementById('chatInput'),shareBtn:document.getElementById('shareBtn'),mode:document.getElementById('mode'),musicToggle:document.getElementById('musicToggle'),bgm:document.getElementById('bgm')}
+
+function flipCards(cards){[el.card1,el.card2,el.card3].forEach((div,i)=>{div.textContent=cards[i]||'';div.classList.add('flip');setTimeout(()=>div.classList.remove('flip'),1100)})}
+
+function typewriter(text, target){target.innerHTML='';let i=0;const step=()=>{ if(i<text.length){target.innerHTML+=text.charAt(i++); setTimeout(step,22)} } ; step() }
+
+async function callAPI(cards, question, mode='love'){ try{ const res=await fetch('/api/tarot', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cards,question,mode})}); const data=await res.json(); return data.reading }catch(e){return '서비스에 문제가 발생했습니다။ ကျေးဇူးပြုပြီး နောက်တစ်ကြိမ် ပြန်ကြိုးစားပါ။'} }
+
+el.drawBtn.addEventListener('click', async ()=>{ const question=document.getElementById('question').value||'စိတ်ချစ်ရေးအတွက် အထွေထွေဖတ်ချက်'; const mode=el.mode.value; const cards=drawRandomCards(3); flipCards(cards); el.resultText.textContent='🔮 ဖတ်ချက်ကို ဖန်တီးနေပါတယ်...'; const reading=await callAPI(cards,question,mode); typewriter(reading,el.resultText) })
+
+el.dailyBtn.addEventListener('click', async ()=>{ const cards=drawRandomCards(1); flipCards(cards); el.resultText.textContent='🔮 နေ့စဉ်ဖတ်ချက်ရ中...'; const reading=await callAPI(cards,'နေ့စဉ် ဖတ်ချက်',el.mode.value); typewriter(reading,el.resultText) })
+
+el.chatBtn.addEventListener('click', ()=>{ el.chatBox.hidden=!el.chatBox.hidden })
+
+el.sendChat.addEventListener('click', async ()=>{ const text=el.chatInput.value.trim(); if(!text) return; const userMsg=document.createElement('div'); userMsg.className='msg user'; userMsg.textContent='You: '+text; el.messages.appendChild(userMsg); el.chatInput.value=''; const reading=await callAPI([],text,el.mode.value); const botMsg=document.createElement('div'); botMsg.className='msg bot'; botMsg.textContent='AI: '+reading; el.messages.appendChild(botMsg); el.messages.scrollTop=el.messages.scrollHeight })
+
+el.shareBtn.addEventListener('click', ()=>{ const url=location.href; const text='မင်းရဲ့ AI တားရော့ဖတ်ချက်ကို ကြည့်ပါ: '+url; if(navigator.share){ navigator.share({title:'AI တားရော့ဖတ်သူ',text, url}) }else{ navigator.clipboard.writeText(text).then(()=>alert('Link ကို copy လုပ်ပြီးပြီ — share လုပ်ပါ')) } })
+
+el.musicToggle.addEventListener('click', ()=>{ if(el.bgm.paused) el.bgm.play(); else el.bgm.pause() })
